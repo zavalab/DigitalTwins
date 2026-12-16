@@ -48,6 +48,7 @@ h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color
 .theme i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 7px; }
 h2 { font: 700 21px/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+h2 .kind { color: var(--accent); font-weight: 600; font-size: .8em; white-space: nowrap; }
 .desc { margin: 0; font-size: 14.2px; line-height: 1.4; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
 .tag { font: 600 11.5px/1.3 var(--font-display); letter-spacing: .02em; padding: 1px 7px; border-radius: 99px;
@@ -97,7 +98,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
         <span class="themes"><span class="theme"><i></i>Separations</span><span class="theme"><i></i>Control</span></span>
       </a>
       <div class="txt">
-        <h2>Distillation Column</h2>
+        <h2>Distillation Column <span class="kind">(Research)</span></h2>
         <p class="desc">An ethanol–water column of the kind found in a unit operations laboratory. An estimator infers the composition on every tray and a predictive controller sets the reflux and the reboiler duty.</p>
         <div class="tags"><span class="tag">Tray-by-tray dynamics</span><span class="tag">Moving horizon estimation</span><span class="tag">Model predictive control</span><span class="tag">Sensor network</span><span class="tag">Uncertainty</span></div>
         <div class="actions">
@@ -113,7 +114,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
         <span class="themes"><span class="theme"><i></i>Plant-wide control</span></span>
       </a>
       <div class="txt">
-        <h2>Tennessee Eastman Process</h2>
+        <h2>Tennessee Eastman Process <span class="kind">(Research)</span></h2>
         <p class="desc">The classic plant-wide control problem: a reactor, condenser, separator, compressor and stripper with a gas recycle. Operate it, inject disturbances and faults, and tune its control loops.</p>
         <div class="tags"><span class="tag">Reaction and recycle</span><span class="tag">Control structures</span><span class="tag">Disturbances and faults</span><span class="tag">Operating cost</span><span class="tag">Soft sensors</span></div>
         <div class="actions">
@@ -134,7 +135,7 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
         <span class="themes"><span class="theme"><i></i>Education</span><span class="theme"><i></i>Outreach</span></span>
       </a>
       <div class="txt">
-        <h2>ChemE Digital Twins</h2>
+        <h2>ChemE Digital Twins <span class="kind">(Education)</span></h2>
         <p class="desc">Fourteen twins that show where chemical engineering is at work: a brewery, an ice cream plant, a lithium-ion battery, a frozen lake, the human body, and more.</p>
         <div class="tags"><span class="tag">Energy</span><span class="tag">Food</span><span class="tag">Environment</span><span class="tag">Consumer products</span><span class="tag">Health</span><span class="tag">Manufacturing</span></div>
         <div class="actions">
