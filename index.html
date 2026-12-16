@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Digital Twins · Zavala Lab</title>
+<meta name="description" content="An interactive collection of digital twins for chemical engineering research, education, and outreach. Each twin is a live 3D model that runs in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+/* Wisconsin scheme, shared with the ChemE Digital Twins collection: white header with Badger-red type, white cards. */
+:root {
+  --bg: #ffffff; --plate: #ffffff; --panel-2: #f7f8fa;
+  --ink: #1d2733; --ink-2: #5d6875; --rule: #e1e5ea; --ctl-border: #cfd6de;
+  --accent: #c5050c; --accent-deep: #9b0000; --accent-ink: #ffffff; --tint: rgba(197, 5, 12, .08);
+  --chip: #f4f6f8;
+  color-scheme: light;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1500px; margin-inline: auto; display: grid; gap: 14px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero { border-bottom: 2px solid var(--accent); }
+.hero .wrap { padding-block: 18px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 14px 28px; align-items: center; }
+.intro { display: grid; gap: 6px; }
+.eyebrow { font: 700 12.5px var(--font-display); letter-spacing: .14em; text-transform: uppercase; margin: 0; color: var(--accent); }
+h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color: var(--accent); text-wrap: balance; }
+.lede { margin: 0; font-size: 15px; }
+.lede strong { color: var(--accent); }
+.purpose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.purpose li { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 9px 11px; background: var(--panel-2); display: grid; gap: 3px; align-content: start; }
+.purpose b { font: 700 15px/1.15 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
+.purpose p { margin: 0; font-size: 13.5px; line-height: 1.35; }
+.body.wrap { padding-block: 16px 22px; gap: 12px; }
+.label { font: 700 12px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 6px 0 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; }
+.plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: grid;
+  grid-template-rows: auto 1fr; min-width: 0; transition: box-shadow .15s, transform .15s; }
+.plate:hover { box-shadow: 0 8px 22px rgba(40,39,40,.14); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .plate { transition: none; } .plate:hover { transform: none; } }
+.pic { position: relative; display: block; aspect-ratio: 16 / 8.6; background: var(--chip); border-bottom: 1px solid var(--rule); }
+.pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.themes { position: absolute; left: 6px; top: 6px; right: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.theme { font: 700 11px var(--font-display); letter-spacing: .08em; text-transform: uppercase;
+  background: rgba(255,255,255,.95); color: #282728; padding: 2px 8px 2px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule); }
+.theme i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 7px; }
+h2 { font: 700 21px/1.1 var(--font-display); margin: 0; text-wrap: balance; }
+.desc { margin: 0; font-size: 14.2px; line-height: 1.4; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
+.tag { font: 600 11.5px/1.3 var(--font-display); letter-spacing: .02em; padding: 1px 7px; border-radius: 99px;
+  border: 1px solid var(--rule); background: var(--chip); white-space: nowrap; }
+.actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.open, .alt { font: 700 12px var(--font-display); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; padding: 6px 13px; border-radius: 6px; }
+.open { background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); }
+.open:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.alt { background: var(--plate); color: var(--ink); border: 1px solid var(--ctl-border); }
+.alt:hover { border-color: var(--accent); color: var(--accent); }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel-2); padding: 8px 12px; margin: 10px 0 0; }
+.note summary { font: 700 13px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); cursor: pointer; }
+.note p { margin: 8px 0 4px; font-size: 13.8px; }
+.note ul { margin: 6px 0 4px; padding-left: 18px; font-size: 13.8px; }
+.note li b { color: var(--accent-deep); }
+.copy { margin: 6px 0 0; text-align: center; font-size: 12px; color: var(--ink-2); }
+@media (max-width: 1000px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .purpose { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="intro">
+      <p class="eyebrow">Zavala Lab · UW–Madison Chemical &amp; Biological Engineering</p>
+      <h1>Digital Twins</h1>
+      <p class="lede"><strong>An interactive collection of digital twins for chemical engineering research, education, and outreach.</strong> Each twin is a live 3D model that connects physics, data, inference and decisions, and runs in your browser with nothing to install.</p>
+    </div>
+    <ul class="purpose">
+      <li><b>Research</b><p>Test estimators, controllers and sensor networks on a plant that responds, before touching the real one.</p></li>
+      <li><b>Education</b><p>Connect balances, thermodynamics, transport, kinetics and control in one system, with its equations and references.</p></li>
+      <li><b>Outreach</b><p>Show how chemical engineers shape food, water, energy, health and the planet.</p></li>
+    </ul>
+  </div>
+</header>
+
+<main class="body wrap">
+  <p class="label">Process twins</p>
+  <div class="grid">
+
+    <!-- To add a twin: copy one <article class="plate"> block, then change the picture, text and links. -->
+
+    <article class="plate">
+      <a class="pic" href="https://zavalab.github.io/DigitalTwinsPaper/Distillation%20Column/Distillation_Column_Digital_Twin.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/distillation.jpg" alt="">
+        <span class="themes"><span class="theme"><i></i>Separations</span><span class="theme"><i></i>Control</span></span>
+      </a>
+      <div class="txt">
+        <h2>Distillation Column</h2>
+        <p class="desc">An ethanol–water column of the kind found in a unit operations laboratory. An estimator infers the composition on every tray and a predictive controller sets the reflux and the reboiler duty.</p>
+        <div class="tags"><span class="tag">Tray-by-tray dynamics</span><span class="tag">Moving horizon estimation</span><span class="tag">Model predictive control</span><span class="tag">Sensor network</span><span class="tag">Uncertainty</span></div>
+        <div class="actions">
+          <a class="open" href="https://zavalab.github.io/DigitalTwinsPaper/Distillation%20Column/Distillation_Column_Digital_Twin.html">Explore</a>
+          <a class="alt" href="https://github.com/zavalab/DigitalTwinsPaper/tree/main/Distillation%20Column">Guide &amp; code</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="plate">
+      <a class="pic" href="https://zavalab.github.io/DigitalTwinsPaper/Tennessee%20Eastman%20Process/Tennessee_Eastman_Digital_Twin.html" tabindex="-1" aria-hidden="true">
+        <img src="assets/tennessee_eastman.jpg" alt="">
+        <span class="themes"><span class="theme"><i></i>Plant-wide control</span></span>
+      </a>
+      <div class="txt">
+        <h2>Tennessee Eastman Process</h2>
+        <p class="desc">The classic plant-wide control problem: a reactor, condenser, separator, compressor and stripper with a gas recycle. Operate it, inject disturbances and faults, and tune its control loops.</p>
+        <div class="tags"><span class="tag">Reaction and recycle</span><span class="tag">Control structures</span><span class="tag">Disturbances and faults</span><span class="tag">Operating cost</span><span class="tag">Soft sensors</span></div>
+        <div class="actions">
+          <a class="open" href="https://zavalab.github.io/DigitalTwinsPaper/Tennessee%20Eastman%20Process/Tennessee_Eastman_Digital_Twin.html">Explore</a>
+          <a class="alt" href="https://github.com/zavalab/DigitalTwinsPaper/tree/main/Tennessee%20Eastman%20Process">Guide &amp; code</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="label">Collections</p>
+  <div class="grid">
+
+    <article class="plate">
+      <a class="pic" href="cbe-digital-twins/" tabindex="-1" aria-hidden="true">
+        <img src="assets/collection.jpg" alt="">
+        <span class="themes"><span class="theme"><i></i>Education</span><span class="theme"><i></i>Outreach</span></span>
+      </a>
+      <div class="txt">
+        <h2>ChemE Digital Twins</h2>
+        <p class="desc">Fourteen twins that show where chemical engineering is at work: a brewery, an ice cream plant, a lithium-ion battery, a frozen lake, the human body, and more.</p>
+        <div class="tags"><span class="tag">Energy</span><span class="tag">Food</span><span class="tag">Environment</span><span class="tag">Consumer products</span><span class="tag">Health</span><span class="tag">Manufacturing</span></div>
+        <div class="actions">
+          <a class="open" href="cbe-digital-twins/">Explore the collection</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <details class="note">
+    <summary>What is in a digital twin</summary>
+    <ul>
+      <li><b>Physics</b>: a model that computes the state of the system.</li>
+      <li><b>Data</b>: sensors, with their noise, sampling, delays and failures.</li>
+      <li><b>Inference</b>: estimates of what cannot be measured, with their uncertainty.</li>
+      <li><b>Decisions</b>: control, optimization and design actions.</li>
+      <li><b>Visualization</b>: an interactive 3D rendering driven by the model and the data.</li>
+    </ul>
+    <p>The twins are off-line: they are not connected to a plant. They are tools for research and teaching and are not validated for engineering decisions. Use a desktop browser (Chrome, Edge, Firefox or Safari).</p>
+  </details>
+
+  <p class="copy">© Victor M. Zavala, Department of Chemical and Biological Engineering, UW–Madison, 2026</p>
+</main>
+</body>
+</html>
