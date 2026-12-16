@@ -48,11 +48,11 @@ h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color
 @media (prefers-reduced-motion: reduce) { .plate { transition: none; } .plate:hover { transform: none; } }
 .pic { position: relative; display: block; aspect-ratio: 16 / 8.6; background: var(--chip); border-bottom: 1px solid var(--rule); }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.themes { position: absolute; left: 6px; top: 6px; right: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+.themes { display: flex; flex-wrap: wrap; gap: 4px; }
 .theme { font: 700 11px var(--font-display); letter-spacing: .08em; text-transform: uppercase;
-  background: rgba(255,255,255,.95); color: #282728; padding: 2px 8px 2px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule); }
+  background: var(--plate); color: #282728; padding: 2px 8px 2px 7px; border-radius: 99px; display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--rule); }
 .theme i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-.txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 7px; }
+.txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 7px; }
 h2 { font: 700 21px/1.1 var(--font-display); margin: 0; text-wrap: balance; }
 h2 .kind { color: var(--accent); font-weight: 600; font-size: .8em; white-space: nowrap; }
 .desc { margin: 0; font-size: 14.2px; line-height: 1.4; }
@@ -109,9 +109,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
     <article class="plate" data-kind="research">
       <a class="pic" href="distillation-column/" tabindex="-1" aria-hidden="true">
         <img src="assets/distillation.jpg" alt="">
-        <span class="themes"><span class="theme"><i></i>Separations</span><span class="theme"><i></i>Control</span></span>
       </a>
       <div class="txt">
+        <div class="themes"><span class="theme"><i></i>Separations</span><span class="theme"><i></i>Control</span></div>
         <h2>Distillation Column <span class="kind">(Research)</span></h2>
         <p class="desc">An ethanol–water column of the kind found in a unit operations laboratory. An estimator infers the composition on every tray and a predictive controller sets the reflux and the reboiler duty.</p>
         <div class="tags"><span class="tag">Tray-by-tray dynamics</span><span class="tag">Moving horizon estimation</span><span class="tag">Model predictive control</span><span class="tag">Sensor network</span><span class="tag">Uncertainty</span></div>
@@ -125,9 +125,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
     <article class="plate" data-kind="research">
       <a class="pic" href="tennessee-eastman/" tabindex="-1" aria-hidden="true">
         <img src="assets/tennessee_eastman.jpg" alt="">
-        <span class="themes"><span class="theme"><i></i>Plant-wide control</span></span>
       </a>
       <div class="txt">
+        <div class="themes"><span class="theme"><i></i>Plant-wide control</span></div>
         <h2>Tennessee Eastman Process <span class="kind">(Research)</span></h2>
         <p class="desc">The classic plant-wide control problem: a reactor, condenser, separator, compressor and stripper with a gas recycle. Operate it, inject disturbances and faults, and tune its control loops.</p>
         <div class="tags"><span class="tag">Reaction and recycle</span><span class="tag">Control structures</span><span class="tag">Disturbances and faults</span><span class="tag">Operating cost</span><span class="tag">Soft sensors</span></div>
@@ -141,9 +141,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
     <article class="plate" data-kind="education outreach">
       <a class="pic" href="ChemEDigitalTwins/" tabindex="-1" aria-hidden="true">
         <img src="assets/collection.jpg" alt="">
-        <span class="themes"><span class="theme"><i></i>Education</span><span class="theme"><i></i>Outreach</span></span>
       </a>
       <div class="txt">
+        <div class="themes"><span class="theme"><i></i>Education</span><span class="theme"><i></i>Outreach</span></div>
         <h2>ChemE Digital Twins <span class="kind">(Education, Outreach)</span></h2>
         <p class="desc">Fourteen twins that show where chemical engineering is at work: a brewery, an ice cream plant, a lithium-ion battery, a frozen lake, the human body, and more.</p>
         <div class="tags"><span class="tag">Energy</span><span class="tag">Food</span><span class="tag">Environment</span><span class="tag">Consumer products</span><span class="tag">Health</span><span class="tag">Manufacturing</span></div>
