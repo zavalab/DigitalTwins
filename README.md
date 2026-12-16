@@ -8,7 +8,7 @@ This repository holds the published pages. The code and the user guides of the t
 |---|---|---|---|
 | Distillation Column | Research | <https://zavalab.github.io/DigitalTwins/distillation-column/> | <https://github.com/zavalab/DigitalTwinsPaper> |
 | Tennessee Eastman Process | Research | <https://zavalab.github.io/DigitalTwins/tennessee-eastman/> | <https://github.com/zavalab/DigitalTwinsPaper> |
-| ChemE Digital Twins (collection of 14 twins) | Education, Outreach | <https://zavalab.github.io/DigitalTwins/ChemE-Digital-Twins/> | |
+| ChemE Digital Twins (collection of 14 twins) | Education, Outreach | <https://zavalab.github.io/DigitalTwins/ChemEDigitalTwins/> | |
 
 ## Adding or updating a twin
 
