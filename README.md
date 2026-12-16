@@ -1,6 +1,6 @@
 # Digital Twins
 
-Website of the digital twins published by the Zavala Lab (University of Wisconsin–Madison): <https://zavalab.github.io/DigitalTwins/>
+Website of the digital twins published by ZavaLab (University of Wisconsin–Madison): <https://zavalab.github.io/DigitalTwins/>
 
 This repository holds the published pages. The code and the user guides of the twins live in their own repositories.
 
