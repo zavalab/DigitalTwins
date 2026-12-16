@@ -34,7 +34,13 @@ h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color
 .purpose b { font: 700 15px/1.15 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
 .purpose p { margin: 0; font-size: 13.5px; line-height: 1.35; }
 .body.wrap { padding-block: 16px 22px; gap: 12px; }
-.label { font: 700 12px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 6px 0 0; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { font: 600 13px var(--font-display); letter-spacing: .03em; border: 1px solid var(--ctl-border); background: var(--plate); color: var(--ink); padding: 4px 12px; border-radius: 99px; cursor: pointer; }
+.chips button:hover { border-color: var(--accent); }
+.chips button[aria-pressed="true"] { background: var(--tint); color: var(--accent-deep); border-color: var(--accent); }
+.plate[hidden] { display: none; }
+.label { font: 700 12px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; }
 .plate { background: var(--plate); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; display: grid;
   grid-template-rows: auto 1fr; min-width: 0; transition: box-shadow .15s, transform .15s; }
@@ -59,7 +65,7 @@ h2 .kind { color: var(--accent); font-weight: 600; font-size: .8em; white-space:
 .open:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 .alt { background: var(--plate); color: var(--ink); border: 1px solid var(--ctl-border); }
 .alt:hover { border-color: var(--accent); color: var(--accent); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .note { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; background: var(--panel-2); padding: 8px 12px; margin: 10px 0 0; }
 .note summary { font: 700 13px var(--font-display); letter-spacing: .06em; text-transform: uppercase; color: var(--accent-deep); cursor: pointer; }
 .note p { margin: 8px 0 4px; font-size: 13.8px; }
@@ -87,13 +93,21 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 </header>
 
 <main class="body wrap">
-  <p class="label">Process twins</p>
-  <div class="grid">
+  <div class="filters">
+    <span class="label">Explore by use</span>
+    <div class="chips" id="chips">
+      <button type="button" data-kind="all" aria-pressed="true">All twins</button>
+      <button type="button" data-kind="research" aria-pressed="false">Research</button>
+      <button type="button" data-kind="education" aria-pressed="false">Education</button>
+      <button type="button" data-kind="outreach" aria-pressed="false">Outreach</button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
 
-    <!-- To add a twin: copy one <article class="plate"> block, then change the picture, text and links. -->
+    <!-- To add a twin: copy one article block, set data-kind to its uses (research, education, outreach; several allowed), and change the label, picture, text and links. -->
 
-    <article class="plate">
-      <a class="pic" href="https://zavalab.github.io/DigitalTwinsPaper/Distillation%20Column/Distillation_Column_Digital_Twin.html" tabindex="-1" aria-hidden="true">
+    <article class="plate" data-kind="research">
+      <a class="pic" href="distillation-column/" tabindex="-1" aria-hidden="true">
         <img src="assets/distillation.jpg" alt="">
         <span class="themes"><span class="theme"><i></i>Separations</span><span class="theme"><i></i>Control</span></span>
       </a>
@@ -102,14 +116,14 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
         <p class="desc">An ethanol–water column of the kind found in a unit operations laboratory. An estimator infers the composition on every tray and a predictive controller sets the reflux and the reboiler duty.</p>
         <div class="tags"><span class="tag">Tray-by-tray dynamics</span><span class="tag">Moving horizon estimation</span><span class="tag">Model predictive control</span><span class="tag">Sensor network</span><span class="tag">Uncertainty</span></div>
         <div class="actions">
-          <a class="open" href="https://zavalab.github.io/DigitalTwinsPaper/Distillation%20Column/Distillation_Column_Digital_Twin.html">Explore</a>
+          <a class="open" href="distillation-column/">Explore</a>
           <a class="alt" href="https://github.com/zavalab/DigitalTwinsPaper/tree/main/Distillation%20Column">Guide &amp; code</a>
         </div>
       </div>
     </article>
 
-    <article class="plate">
-      <a class="pic" href="https://zavalab.github.io/DigitalTwinsPaper/Tennessee%20Eastman%20Process/Tennessee_Eastman_Digital_Twin.html" tabindex="-1" aria-hidden="true">
+    <article class="plate" data-kind="research">
+      <a class="pic" href="tennessee-eastman/" tabindex="-1" aria-hidden="true">
         <img src="assets/tennessee_eastman.jpg" alt="">
         <span class="themes"><span class="theme"><i></i>Plant-wide control</span></span>
       </a>
@@ -118,24 +132,19 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
         <p class="desc">The classic plant-wide control problem: a reactor, condenser, separator, compressor and stripper with a gas recycle. Operate it, inject disturbances and faults, and tune its control loops.</p>
         <div class="tags"><span class="tag">Reaction and recycle</span><span class="tag">Control structures</span><span class="tag">Disturbances and faults</span><span class="tag">Operating cost</span><span class="tag">Soft sensors</span></div>
         <div class="actions">
-          <a class="open" href="https://zavalab.github.io/DigitalTwinsPaper/Tennessee%20Eastman%20Process/Tennessee_Eastman_Digital_Twin.html">Explore</a>
+          <a class="open" href="tennessee-eastman/">Explore</a>
           <a class="alt" href="https://github.com/zavalab/DigitalTwinsPaper/tree/main/Tennessee%20Eastman%20Process">Guide &amp; code</a>
         </div>
       </div>
     </article>
 
-  </div>
-
-  <p class="label">Collections</p>
-  <div class="grid">
-
-    <article class="plate">
+    <article class="plate" data-kind="education outreach">
       <a class="pic" href="cbe-digital-twins/" tabindex="-1" aria-hidden="true">
         <img src="assets/collection.jpg" alt="">
         <span class="themes"><span class="theme"><i></i>Education</span><span class="theme"><i></i>Outreach</span></span>
       </a>
       <div class="txt">
-        <h2>ChemE Digital Twins <span class="kind">(Education)</span></h2>
+        <h2>ChemE Digital Twins <span class="kind">(Education, Outreach)</span></h2>
         <p class="desc">Fourteen twins that show where chemical engineering is at work: a brewery, an ice cream plant, a lithium-ion battery, a frozen lake, the human body, and more.</p>
         <div class="tags"><span class="tag">Energy</span><span class="tag">Food</span><span class="tag">Environment</span><span class="tag">Consumer products</span><span class="tag">Health</span><span class="tag">Manufacturing</span></div>
         <div class="actions">
@@ -160,5 +169,15 @@ a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outli
 
   <p class="copy">© Victor M. Zavala, Department of Chemical and Biological Engineering, UW–Madison, 2026</p>
 </main>
+<script>
+// Filter the cards by use. A card may list several uses in data-kind.
+const chips = document.getElementById("chips"), cards = document.querySelectorAll("#grid .plate");
+function show(k) {
+  for (const c of chips.children) c.setAttribute("aria-pressed", c.dataset.kind === k);
+  for (const c of cards) c.hidden = k !== "all" && !c.dataset.kind.split(" ").includes(k);
+}
+chips.addEventListener("click", e => { const b = e.target.closest("button"); if (b) show(b.dataset.kind); });
+const k0 = location.hash.slice(1); if (["research", "education", "outreach"].includes(k0)) show(k0);
+</script>
 </body>
 </html>
