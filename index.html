@@ -30,15 +30,18 @@ h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color
 .lede { margin: 0; font-size: 15px; }
 .lede strong { color: var(--accent); }
 .purpose { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.purpose li { border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 8px; padding: 9px 11px; background: var(--panel-2); display: grid; gap: 3px; align-content: start; }
-.purpose b { font: 700 15px/1.15 var(--font-display); letter-spacing: .03em; text-transform: uppercase; }
+.purpose li { border: 1px solid var(--rule); border-left: 4px solid var(--k, var(--accent)); border-radius: 8px; padding: 9px 11px; background: var(--panel-2); display: grid; gap: 3px; align-content: start; }
+.purpose b { font: 700 15px/1.15 var(--font-display); letter-spacing: .03em; text-transform: uppercase; color: var(--k, var(--ink)); }
 .purpose p { margin: 0; font-size: 13.5px; line-height: 1.35; }
 .body.wrap { padding-block: 16px 22px; gap: 12px; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chips button { font: 600 13px var(--font-display); letter-spacing: .03em; border: 1px solid var(--ctl-border); background: var(--plate); color: var(--ink); padding: 4px 12px; border-radius: 99px; cursor: pointer; }
-.chips button:hover { border-color: var(--accent); }
-.chips button[aria-pressed="true"] { background: var(--tint); color: var(--accent-deep); border-color: var(--accent); }
+.chips button { --k: var(--ink); }
+.chips button[data-kind="research"] { --k: #c5050c; } .chips button[data-kind="education"] { --k: #1763b8; } .chips button[data-kind="outreach"] { --k: #197a41; }
+.chips button:not([data-kind="all"]) { color: var(--k); border-color: var(--k); }
+.chips button:hover { border-color: var(--k); }
+.chips button[aria-pressed="true"] { background: var(--k); color: #fff; border-color: var(--k); }
 .plate[hidden] { display: none; }
 .label { font: 700 12px var(--font-display); letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr)); gap: 14px; }
@@ -48,9 +51,11 @@ h1 { font: 700 clamp(32px, 4vw, 46px)/1.02 var(--font-display); margin: 0; color
 @media (prefers-reduced-motion: reduce) { .plate { transition: none; } .plate:hover { transform: none; } }
 .pic { position: relative; display: block; aspect-ratio: 16 / 8.6; background: var(--chip); border-bottom: 1px solid var(--rule); }
 .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
-.txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 7px; }
+.txt { padding: 10px 14px 12px; display: grid; grid-template-rows: auto auto auto 1fr auto; gap: 7px; }
 h2 { font: 700 21px/1.1 var(--font-display); margin: 0; text-wrap: balance; }
-h2 .kind { color: var(--accent); font-weight: 600; font-size: .8em; white-space: nowrap; }
+.kinds { display: flex; flex-wrap: wrap; gap: 5px; }
+.kind { font: 700 11.5px var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--k); padding: 2px 9px; border-radius: 4px; }
+.k-research { --k: #c5050c; } .k-education { --k: #1763b8; } .k-outreach { --k: #197a41; }
 .desc { margin: 0; font-size: 14.2px; line-height: 1.4; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; align-content: start; }
 .tag { font: 600 11.5px/1.3 var(--font-display); letter-spacing: .02em; padding: 1px 7px; border-radius: 99px;
@@ -81,9 +86,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
       <p class="lede"><strong>An interactive collection of digital twins for chemical engineering research, education, and outreach.</strong> Each twin is a live 3D model that connects physics, data, inference and decisions, and runs in your browser with nothing to install.</p>
     </div>
     <ul class="purpose">
-      <li><b>Research</b><p>Test estimators, controllers and sensor networks on a plant that responds, before touching the real one.</p></li>
-      <li><b>Education</b><p>Connect balances, thermodynamics, transport, kinetics and control in one system, with its equations and references.</p></li>
-      <li><b>Outreach</b><p>Show how chemical engineers shape food, water, energy, health and the planet.</p></li>
+      <li class="k-research"><b>Research</b><p>Test estimators, controllers and sensor networks on a plant that responds, before touching the real one.</p></li>
+      <li class="k-education"><b>Education</b><p>Connect balances, thermodynamics, transport, kinetics and control in one system, with its equations and references.</p></li>
+      <li class="k-outreach"><b>Outreach</b><p>Show how chemical engineers shape food, water, energy, health and the planet.</p></li>
     </ul>
   </div>
 </header>
@@ -107,7 +112,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
         <img src="assets/distillation.jpg" alt="">
       </a>
       <div class="txt">
-        <h2>Distillation Column <span class="kind">(Research)</span></h2>
+        <h2>Distillation Column</h2>
+        <div class="kinds"><span class="kind k-research">Research</span></div>
         <p class="desc">An ethanol–water column of the kind found in a unit operations laboratory. An estimator infers the composition on every tray and a predictive controller sets the reflux and the reboiler duty.</p>
         <div class="tags"><span class="tag">Tray-by-tray dynamics</span><span class="tag">Moving horizon estimation</span><span class="tag">Model predictive control</span><span class="tag">Sensor network</span><span class="tag">Uncertainty</span></div>
         <div class="actions">
@@ -122,7 +128,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
         <img src="assets/tennessee_eastman.jpg" alt="">
       </a>
       <div class="txt">
-        <h2>Tennessee Eastman Process <span class="kind">(Research)</span></h2>
+        <h2>Tennessee Eastman Process</h2>
+        <div class="kinds"><span class="kind k-research">Research</span></div>
         <p class="desc">The classic plant-wide control problem: a reactor, condenser, separator, compressor and stripper with a gas recycle. Operate it, inject disturbances and faults, and tune its control loops.</p>
         <div class="tags"><span class="tag">Reaction and recycle</span><span class="tag">Control structures</span><span class="tag">Disturbances and faults</span><span class="tag">Operating cost</span><span class="tag">Soft sensors</span></div>
         <div class="actions">
@@ -137,7 +144,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
         <img src="assets/collection.jpg" alt="">
       </a>
       <div class="txt">
-        <h2>ChemE Digital Twins <span class="kind">(Education, Outreach)</span></h2>
+        <h2>ChemE Digital Twins</h2>
+        <div class="kinds"><span class="kind k-education">Education</span><span class="kind k-outreach">Outreach</span></div>
         <p class="desc">Fourteen twins that show where chemical engineering is at work: a brewery, an ice cream plant, a lithium-ion battery, a frozen lake, the human body, and more.</p>
         <div class="tags"><span class="tag">Energy</span><span class="tag">Food</span><span class="tag">Environment</span><span class="tag">Consumer products</span><span class="tag">Health</span><span class="tag">Manufacturing</span></div>
         <div class="actions">
